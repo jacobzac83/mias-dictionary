@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mias Dictionary</title>
+
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.dictionaryapi.dev https://api.datamuse.com https://firestore.googleapis.com https://ipapi.co https://*.firebaseio.com https://www.gstatic.com; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mias Dictionary</h1>
+            <p class="subtitle">Find meanings, synonyms, antonyms & examples</p>
+        </header>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="wordInput"
+                placeholder="Enter a word..."
+                autocomplete="off"
+            >
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <div id="loading" class="loading hidden">Searching...</div>
+        <div id="error" class="error hidden"></div>
+
+        <!-- Spelling Suggestions -->
+        <div id="suggestions" class="suggestions hidden">
+            <h3>Did you mean?</h3>
+            <div id="suggestionsContent" class="suggestions-list"></div>
+        </div>
+
+        <div id="results" class="results hidden">
+            <div class="word-header">
+                <h2 id="wordTitle"></h2>
+                <span id="phonetic" class="phonetic"></span>
+            </div>
+
+            <div id="meanings" class="section">
+                <h3>Meanings</h3>
+                <div id="meaningsContent"></div>
+            </div>
+
+            <div id="synonyms" class="section hidden">
+                <h3>Synonyms</h3>
+                <div id="synonymsContent" class="word-list"></div>
+            </div>
+
+            <div id="antonyms" class="section hidden">
+                <h3>Antonyms</h3>
+                <div id="antonymsContent" class="word-list"></div>
+            </div>
+
+            <div id="examples" class="section hidden">
+                <h3>Example Sentences</h3>
+                <div id="examplesContent"></div>
+            </div>
+        </div>
+
+        <!-- Visitor Counter -->
+        <div id="visitorCounter" class="visitor-counter">
+            <h3>Visitor Statistics</h3>
+            <div class="stats-summary">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalVisitors">-</span>
+                    <span class="stat-label">Total Visitors</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="countryCount">-</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+            </div>
+            <div id="countryList" class="country-list">
+                <div class="loading-stats">Loading statistics...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <!-- Application Script (includes Firebase config) -->
+    <script src="script.js"></script>
+</body>
+</html>
